@@ -9,9 +9,24 @@ const typeDefs = `#graphql
     friends: [User]
   }
 
+  type Book {
+    id: ID!
+    title: String!
+    author: String!
+    isbn: String!
+    genre: String!
+    publisher: String!
+    price: Float!
+    cover: String!
+  }
+
   type Query {
     users: [User!]!
+    user(id: ID!): User!
+    books: [Book!]!
+    book(title:String!): Book
   }
+
 
   enum Nationality{
     CHINA
