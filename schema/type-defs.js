@@ -1,17 +1,26 @@
-import { gql } from "graphql-tag";
-
-const typeDefs = gql`
+const typeDefs = `#graphql
   type User {
     id: ID!
     name: String!
     username: String!
     age: String!
     profession: String
-    nationality: String!
+    nationality: Nationality!
+    friends: [User]
   }
 
   type Query {
     users: [User!]!
+  }
+
+  enum Nationality{
+    CHINA
+    USA
+    RUSSIA
+    CANADA
+    GHANA
+    INDIA
+    ETHIOPIA
   }
 `;
 
